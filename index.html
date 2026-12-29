@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClimateQuest | Climate decisions, real impact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showScreen('home');return false;"><span class="brandmark">CQ</span><span>Climate<span class="green">Quest</span><small>CLIMATE DECISIONS • REAL IMPACT</small></span></a>
+  <nav><button class="navlink active" data-screen="home" onclick="showScreen('home')">Home</button><button class="navlink" data-screen="dashboard" onclick="showScreen('dashboard')">My progress</button><button class="navlink" data-screen="community" onclick="showScreen('community')">Community</button></nav>
+  <div class="profile"><span class="avatar" id="profileAvatar">P</span><span id="profileName">Guest</span><button class="logout-btn" id="logoutBtn" onclick="logout()" hidden>Log out</button></div>
+</header>
+<main>
+
+<section id="auth" class="screen active auth-screen">
+  <div class="auth-card">
+    <div class="eyebrow">WELCOME TO CLIMATEQUEST</div>
+    <h1 class="page-title">Every player has a journey.</h1>
+    <p class="lead">Create your player account or log in to continue your climate preparedness missions.</p>
+    <div class="auth-tabs"><button type="button" id="loginTab" class="auth-tab active" onclick="switchAuth('login')">Log in</button><button type="button" id="registerTab" class="auth-tab" onclick="switchAuth('register')">Create account</button></div>
+    <form id="loginForm" onsubmit="login(event)">
+      <label>Username<input id="loginUsername" type="text" autocomplete="username" placeholder="Enter your username" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+      <button class="primary full" type="submit">Log in to ClimateQuest →</button>
+      <p class="auth-message" id="loginMessage" aria-live="polite"></p>
+    </form>
+    <form id="registerForm" onsubmit="register(event)" hidden>
+      <label>Player name<input id="registerName" type="text" autocomplete="name" placeholder="Your name" required maxlength="40"></label>
+      <label>Username<input id="registerUsername" type="text" autocomplete="username" placeholder="Choose a username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="Use 3–20 letters, numbers or underscores"></label>
+      <label>Password<input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6"></label>
+      <label>Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required minlength="6"></label>
+      <button class="primary full" type="submit">Create player account →</button>
+      <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+    </form>
+    <p class="auth-note">Prototype note: player accounts are saved only in this browser on this device. Do not use a real or reused password.</p>
+  </div>
+</section>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> CLIMATE READINESS STARTS WITH YOU</div>
+      <h1>Think fast.<br><em>Choose wisely.</em><br>Change the future.</h1>
+      <p>Step into real-world climate scenarios, make decisions under pressure, and learn how your choices can protect people and the planet.</p>
+      <div class="hero-actions"><button class="primary" onclick="showScreen('scenario')">Start a scenario <span>→</span></button><button class="secondary" onclick="showScreen('dashboard')">View my progress</button></div>
+      <div class="hero-stats"><div><b>01</b><span>LIVE SCENARIO</span></div><div><b>10</b><span>DECISIONS</span></div><div><b>60s</b><span>PER QUESTION</span></div></div>
+    </div>
+    <div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="storm-card"><div class="storm-top"><span>SCENARIO 01</span><span class="status">● AVAILABLE</span></div><div class="storm-icon">🌀</div><h3>Coastal cyclone</h3><p>Prepare your community before the storm makes landfall.</p><div class="storm-meta"><span>◷ 15–20 min</span><span>⚑ Intermediate</span></div><div class="storm-line"><span></span></div><small>YOUR NEXT CHALLENGE</small></div><div class="floating f1">🌧️ <span>Extreme rainfall</span></div><div class="floating f2">🛟 <span>Community safety</span></div></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>More than a quiz. A preparedness mission.</h2></div><span class="muted">Learn • Decide • Improve</span></div>
+  <div class="feature-grid"><article class="feature"><div class="feature-icon">🎯</div><h3>Scenario missions</h3><p>Face realistic climate challenges and unlock new situations as you progress.</p></article><article class="feature"><div class="feature-icon">⏱️</div><h3>Timed decisions</h3><p>Analyse the situation, then make each decision within a one-minute window.</p></article><article class="feature"><div class="feature-icon">🧠</div><h3>Decision feedback</h3><p>Understand the strengths, risks and trade-offs in your overall response.</p></article><article class="feature"><div class="feature-icon">🤝</div><h3>Community action</h3><p>Turn individual learning into local challenges and collective preparedness.</p></article></div>
+  <div class="city-strip"><div><div class="eyebrow">MAKE IT LOCAL</div><h2>Climate risks are local.</h2><p>Choose your city to personalise the learning experience and discover relevant climate challenges.</p></div><label class="city-control">YOUR CITY<select id="citySelect" onchange="saveCity(this.value)"><option>Hyderabad</option><option>Visakhapatnam</option><option>Chennai</option><option>Mumbai</option><option>Kolkata</option><option>Bhubaneswar</option><option>Kochi</option><option>Other</option></select></label></div>
+</section>
+<section id="scenario" class="screen">
+  <div class="backrow"><button class="textbutton" onclick="showScreen('home')">← Back to home</button><span class="pill">SCENARIO 01 / CYCLONE PREPAREDNESS</span></div>
+  <div class="scenario-layout"><div class="scenario-main">
+    <div class="eyebrow">YOUR MISSION • COASTAL RESILIENCE</div><h1 class="page-title">The coast is on alert.</h1>
+    <p class="lead">A powerful cyclone is approaching a coastal district. You are part of the local community response team. The next few hours matter: help people prepare, reduce risk and make safe decisions.</p>
+    <div class="scenario-image"><div class="weather-label">⚠ CYCLONE WARNING • HIGH RISK</div><div class="weather-caption"><b>Bay of Bengal coastal region</b><span>Heavy rain • Strong winds • Storm surge risk</span></div></div>
+    <div class="brief-grid"><div><small>YOUR ROLE</small><b>Community response volunteer</b></div><div><small>OBJECTIVE</small><b>Protect people and essential resources</b></div><div><small>CHALLENGE</small><b>10 decisions • 60 seconds each</b></div></div>
+  </div><aside class="mission-card"><div class="eyebrow">MISSION BRIEFING</div><h3>Before you begin</h3><ul><li>Read the situation carefully.</li><li>You have 5 minutes to analyse the scenario.</li><li>Each question has a fresh 60-second timer.</li><li>Unanswered questions are skipped.</li><li>Your final score considers decision quality and safety.</li></ul><div class="timer-preview"><span>ANALYSIS TIME</span><b>05:00</b></div><button class="primary full" onclick="beginAnalysis()">Begin analysis →</button><p class="tiny">This is an educational simulation, not live emergency guidance.</p></aside></div>
+</section>
+<section id="analysis" class="screen">
+ <div class="gamebar"><span class="pill">MISSION 01 • ANALYSIS</span><span class="timer" id="analysisTimer">05:00</span></div>
+ <div class="game-panel"><div class="eyebrow">PHASE 1 OF 2</div><h1 class="page-title">Study the situation.</h1><p class="lead">You have five minutes to understand the conditions and plan your response. You can start the decision round whenever you're ready; the timer will also move you forward automatically.</p>
+ <div class="briefing-box"><h3>Situation report</h3><p>The district disaster management office has issued a cyclone warning. Forecasts indicate damaging winds, intense rainfall and possible coastal storm surge. Some low-lying neighbourhoods are exposed. Mobile networks may become unreliable, roads could flood and power interruptions are possible.</p><div class="fact-grid"><div><span>🌊</span><b>Storm surge</b><small>Coastal and low-lying areas at risk</small></div><div><span>🏠</span><b>Vulnerable homes</b><small>Some structures may not withstand strong winds</small></div><div><span>📡</span><b>Communication</b><small>Network and power disruption possible</small></div></div></div>
+ <div class="analysis-bottom"><div><small>TIME REMAINING</small><b id="analysisLarge">05:00</b></div><button class="primary" onclick="startQuestions()">Start decisions →</button></div></div>
+</section>
+<section id="quiz" class="screen">
+ <div class="gamebar"><span class="pill">CYCLONE PREPAREDNESS <span id="qProgress">01 / 10</span></span><span class="timer" id="questionTimer">01:00</span></div>
+ <div class="quiz-wrap"><div class="progress-track"><span id="progressFill"></span></div><div class="question-kicker" id="questionKicker">DECISION 01</div><h1 class="question-title" id="questionText"></h1><p class="question-context" id="questionContext"></p><div class="options" id="options"></div><div class="quiz-foot"><span id="answeredCount">0 of 10 answered</span><span>Choose the safest effective action.</span></div></div>
+</section>
+<section id="results" class="screen">
+ <div class="results-head"><div class="eyebrow">MISSION COMPLETE</div><h1 class="page-title">Your decisions matter.</h1><p class="lead">Here is how your response strategy performed in the cyclone preparedness simulation.</p></div>
+ <div class="result-grid"><div class="score-card"><small>DECISION QUALITY SCORE</small><div class="score-number" id="scoreNumber">0<span>/100</span></div><div class="score-meter"><span id="scoreMeter"></span></div><b id="scoreLabel">Keep learning</b><p id="scoreSummary"></p></div><div class="metric-card"><div class="metric"><span>Effective decisions</span><b id="effectiveCount">0 / 10</b></div><div class="metric"><span>Skipped questions</span><b id="skippedCount">0</b></div><div class="metric"><span>Safety-critical choices</span><b id="safetyCount">0 / 10</b></div><div class="metric"><span>City profile</span><b id="resultCity">Hyderabad</b></div></div></div>
+ <div class="feedback-card"><div class="eyebrow">AI-STYLE DECISION REVIEW • DEMO ENGINE</div><h2>Your response analysis</h2><p id="overallFeedback"></p><h3>Recommended response strategy</h3><ol id="recommendations"></ol><h3>Learn from your decisions</h3><div id="answerReview" class="review-list"></div></div>
+ <div class="result-actions"><button class="primary" onclick="showScreen('dashboard')">View learning dashboard →</button><button class="secondary" onclick="showScreen('home')">Return home</button></div>
+</section>
+<section id="dashboard" class="screen">
+ <div class="eyebrow">YOUR PROGRESS</div><h1 class="page-title">Learning dashboard</h1><p class="lead">Track your climate decision-making journey and build confidence one scenario at a time.</p>
+ <div class="dashboard-grid"><div class="dash-card"><small>TOTAL POINTS</small><b id="dashPoints">0</b><span>Keep making informed choices</span></div><div class="dash-card"><small>MISSIONS COMPLETED</small><b id="dashMissions">0</b><span>Scenario rounds completed</span></div><div class="dash-card"><small>BEST SCORE</small><b id="dashBest">—</b><span>Your personal best</span></div></div>
+ <div class="dashboard-columns"><div class="white-card"><div class="card-heading"><h3>Scenario progression</h3><span class="pill">1 UNLOCKED</span></div><div class="unlock-row"><span class="unlock-icon">🌀</span><div><b>Coastal cyclone</b><small>Cyclone preparedness • Intermediate</small></div><span class="unlocked">UNLOCKED</span></div><div class="unlock-row locked"><span class="unlock-icon">🌊</span><div><b>Urban flood response</b><small>Complete mission 01 to unlock</small></div><span>🔒 LOCKED</span></div><div class="unlock-row locked"><span class="unlock-icon">🔥</span><div><b>Extreme heatwave</b><small>Complete mission 02 to unlock</small></div><span>🔒 LOCKED</span></div></div><div class="white-card"><div class="card-heading"><h3>Recent performance</h3><span class="muted">This device</span></div><div id="historyList" class="history-list"><p class="muted">Complete your first mission to see your progress here.</p></div></div></div>
+</section>
+<section id="community" class="screen">
+ <div class="eyebrow">SMALL ACTIONS. SHARED IMPACT.</div><h1 class="page-title">Community hub</h1><p class="lead">Climate preparedness grows stronger when neighbours learn and act together.</p>
+ <div class="community-grid"><div class="community-card featured"><span class="challenge-tag">THIS WEEK'S CHALLENGE</span><div class="community-emoji">📢</div><h2>Know your evacuation route</h2><p>Identify the nearest official cyclone shelter and share verified preparedness information with your household.</p><div class="challenge-meta"><span>👥 Community preparedness</span><span>+100 points</span></div><button class="primary" onclick="joinChallenge(this)">Join challenge</button></div><div class="community-card"><div class="community-emoji">🏆</div><h2>Community leaderboard</h2><p>Sample leaderboard for the prototype. Real rankings would be calculated from verified player activity.</p><div class="leader"><span>01</span><b>Aarav</b><strong>920 pts</strong></div><div class="leader"><span>02</span><b>Meera</b><strong>840 pts</strong></div><div class="leader"><span>03</span><b>Rohan</b><strong>760 pts</strong></div><div class="leader"><span>04</span><b>You</b><strong id="leaderYou">0 pts</strong></div></div></div>
+ <div class="white-card local-card"><div><div class="eyebrow">LOCAL CLIMATE AWARENESS</div><h2>Start with your neighbourhood.</h2><p>Selected city: <b id="communityCity">Hyderabad</b>. In a full release, verified local hazard information and official advisories would tailor scenarios to this location.</p></div><span class="local-icon">📍</span></div>
+</section>
+</main>
+<footer><span>© 2026 ClimateQuest • Educational prototype</span><span>Learn the risk. Make the call. Build resilience.</span></footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body></html>
